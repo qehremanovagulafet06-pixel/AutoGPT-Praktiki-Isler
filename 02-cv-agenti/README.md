@@ -20,7 +20,7 @@
 ---
 
 ### 👤 Haqqımda
-Mən **Gülafət Qəhrəmanova** **08.06.2006-cı il** tarixində dünyaya gəlmişəm. **11-ci sinif** təhsilimi **Gəncədə** başa vurmuşam. Hal-hazırda **Azərbaycan Dövlət Neft və Sənaye Universitetində** **İnformasiya Texnologiyaları** ixtisası üzrə **2-ci kursda** təhsil alıram. Öyrənməyə meyilli, tez öyrənən və çalışqan biriyəm.
+Mən **Gülafət Qəhrəmanova** **08.06.2006-cı il** tarixində dünyaya gəlmişəm. **11-ci sinif** təhsilimi **Gəncədə** başa vurmuşam. Hal-hazırda **Azərbaycan Dövlət Neft və Sənaye Universitetində** **İnformasiya Texnologiyaları** ixtisası üzrə **3-cü kursda** təhsil alıram. Öyrənməyə meyilli, tez öyrənən və çalışqan biriyəm.
 
 ### 🛠️ Bacarıqlar
 
