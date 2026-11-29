@@ -13,7 +13,7 @@
 # GÜLAFƏT QƏHRƏMANOVA
 
 > 📍 **Əlaqə**  
-> 📱 `+994(77) 636 08 06`  
+> 📱 `+994(99) 896 08 06`  
 > ✉️ `qehremanovagulafet06@gmail.com`  
 > 🏠 `Bakı şəh, Nizami r., Neftçilər m/s, Əzim Əzimzadə 34/60`
 
