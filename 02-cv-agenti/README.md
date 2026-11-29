@@ -2,34 +2,55 @@
 
 ## 1. Agentin Konfiqurasiyası
 - **Agent Name:** `ResumeBuilder-AutoGPT`
-- **Role:** Namizədin bacarıqları, layihələri və hədəf vəzifəsinə uyğun strukturlaşdırılmış CV hazırlayan avtonom agent.
-- **Goal:** Kiçik səviyyəli proqramçı / texniki mütəxəssis namizədi üçün aydın, oxunaqlı və nəticəyönümlü CV nümunəsi yarat.
+- **Role:** Namizədin real təhsil, təcrübə, bacarıq və dil məlumatlarına əsaslanaraq səliqəli və peşəkar CV sənədi hazırlayan avtonom agent.
+- **Goal:** Namizədin mövcud CV məlumatlarını strukturlaşdırılmış, oxunaqlı və real CV formatında təqdim et.
 
 ---
 
 ## 2. AutoGPT İcra Dövrü (Execution Logs)
 
 [CYCLE 1]
-THOUGHT: Güclü CV qurmaq üçün əvvəlcə namizədin əsas bölmələrini (xülasə, bacarıqlar, layihələr, təhsil) müəyyənləşdirməliyəm.
-REASONING: Vakansiya tələblərinə uyğun strukturlaşdırılmış CV oxunuqluluğu artırır.
-ACTION: analyze_target_role(role="Junior Software / AI Developer")
-RESULT: 4 əsas CV bölməsi seçildi və məzmun planı hazırlandı.
+THOUGHT: Namizədin əsl CV-sindən şəxsi məlumatları, təhsil, təcrübə, uğurlar, kompüter bilikləri və dilləri dəqiq çıxarmalıyam.
+REASONING: Real məlumatlar əsasında qurulan CV sənədi daha etibarlı və səliqəli olur.
+ACTION: extract_cv_data(source="Gulafet_Cv.pdf")
+RESULT: Bütün əsas bölmələr və məlumatlar ayrıldı.
 
 [CYCLE 2]
-THOUGHT: İndi seçilmiş bölmələri qısa, konkret və ölçülə bilən ifadələrlə doldurmalıyam.
-REASONING: Ümumi ifadələr əvəzinə konkret bacarıq və nəticələr namizədi daha aydın göstərir.
-ACTION: generate_cv_draft(format="structured_cv")
-RESULT: Hazır CV nümunəsi yaradıldı. TASK_COMPLETE.
+THOUGHT: İndi bu məlumatları real CV sənədi kimi başlıqlar, alt-bölmələr və səliqəli bəndlərlə formalaşdırmalıyam.
+REASONING: Aydın iyerarxiya və qısa bəndlər oxuyucunun məlumatları tez qavramasına kömək edir.
+ACTION: format_real_cv(style="clean_document")
+RESULT: Hazır CV sənədi yaradıldı. TASK_COMPLETE.
 
 ---
 
 ## 3. Agentin Hazırladığı CV Nümunəsi
 
-| Bölmə | Məzmun |
-| :--- | :--- |
-| **Ad / Soyad və Hədəf Rol** | **Gülafət Qəhrəmanova** — Proqramlaşdırma və Süni İntellekt üzrə Kiçik Mütəxəssis |
-| **Əlaqə** | Bakı, Azərbaycan \| `gulafet.example@mail.com` \| `github.com/qehremanovagulafet06-pixel` |
-| **Qısa Xülasə** | Riyaziyyat, alqoritmlər, proqramlaşdırma əsasları və süni intellekt modelləşdirməsi üzrə nəzəri və praktiki biliklərə malik tələbə. Məsələləri mərhələli analiz etmək və nəticələri sənədləşdirmək bacarığı var. |
-| **Texniki Bacarıqlar** | Python, SQL, alqoritmik məntiq, verilənlər bazası əsasları, süni intellekt və neyron şəbəkə əsasları, Git/GitHub |
-| **Praktiki Layihələr** | AutoGPT praktiki ssenariləri (şəxsi təhsil planı, CV, büdcə və onlayn mağaza analizi), alqoritm və laboratoriya işləri |
-| **Təhsil və Dillər** | Ali təhsil (davam edən) — Texniki ixtisas \| Dillər: Azərbaycan dili (ana dili), İngilis dili (texniki oxu) |
+# GÜLAFƏT QƏHRƏMANOVA
+**İnformasiya Texnologiyaları üzrə Bakalavr Tələbəsi (ADNSU)**  
+Bakı şəh., Nizami r., Neftçilər m/s, Əzim Əzimzadə 34/60  
++994 (77) 636 08 06 • `qehremanovagulafet06@gmail.com` • `github.com/qehremanovagulafet06-pixel`
+
+---
+
+### Haqqımda
+08.06.2006-cı il təvəllüdlüyəm. Orta təhsilimi Gəncədə başa vurduqdan sonra hazırda Azərbaycan Dövlət Neft və Sənaye Universitetində (ADNSU) İnformasiya Texnologiyaları ixtisası üzrə 2-ci kursda təhsil alıram. Öyrənməyə meyilli, tez öyrənən, məsuliyyətli və çalışqan biriyəm.
+
+### Təhsil
+- **Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU)** — *İnformasiya Texnologiyaları ixtisası (İTİF)* (2024–2028)
+- **Gəncə Şəhər Fizika, Riyaziyyat və İnformatika Təmayüllü Liseyi** (2019–2024)
+
+### Təcrübə
+- **KOLLEKTA MMC** — *Problemli Kreditlər və Məhkəmə İşləri üzrə təcrübə proqramı* (11.07.2025 – 11.09.2025)
+
+### Uğurlar və Mükafatlar
+- **2024-cü il DİM Ali Məktəblərə Qəbul İmtahanı:** 540 bal (540 / 700)
+
+### Bacarıqlar
+- **Kompüter Bilikləri:** Microsoft Office (Word, PowerPoint, Access, Outlook, Teams, OneNote), Zoom, Canva, 1C, əsas əməliyyatlar və sənədləşmə
+- **Şəxsi və Peşəkar Bacarıqlar:** Zamanın idarə olunması, liderlik, kommunikasiya, kreativlik, komandada iş, empatiya, səbr, problem həll etmə, çeviklik
+
+### Dillər
+- **Azərbaycan dili:** Ana dili
+- **İngilis dili:** C1 səviyyə
+- **Türk dili:** C2 səviyyə
+- **Koreya dili:** B1 səviyyə
