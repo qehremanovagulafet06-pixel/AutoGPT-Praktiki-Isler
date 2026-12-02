@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeBuilder-AutoGPT | CV Bazası</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --accent: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        .w-100 {
+            width: 100%;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .agent-log {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+
+        .agent-log-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .log-badge {
+            background: var(--accent);
+            color: #064e3b;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .search-section {
+            display: flex;
+            gap: 15px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 260px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-box input,
+        .filter-box select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            background: #ffffff;
+            color: var(--text-main);
+        }
+
+        .search-box input {
+            padding-left: 42px;
+        }
+
+        .filter-box select {
+            min-width: 190px;
+            cursor: pointer;
+        }
+
+        .search-box input:focus,
+        .filter-box select:focus {
+            border-color: var(--primary);
+        }
+
+        .cv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 24px;
+            margin-bottom: 50px;
+        }
+
+        .cv-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            border-top: 5px solid var(--primary);
+        }
+
+        .cv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+        }
+
+        .cv-header h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+
+        .contact-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .cv-section {
+            margin-bottom: 14px;
+        }
+
+        .cv-section h4 {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cv-section p {
+            font-size: 0.92rem;
+            color: #334155;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .tag.lang {
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 8px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .delete-btn:hover {
+            background: #fecaca;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            margin: 4% auto;
+            padding: 28px;
+            border-radius: 12px;
+            width: 92%;
+            max-width: 620px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 14px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .cv-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <i class="fa-solid fa-robot"></i>
+                <span>ResumeBuilder-AutoGPT</span>
+            </div>
+            <button id="openModalBtn" type="button" class="btn-primary">
+                <i class="fa-solid fa-plus"></i> Yeni CV Əlavə Et
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="agent-log">
+            <div class="agent-log-left">
+                <span class="log-badge">SYSTEM ACTIVE</span>
+                <p><strong>Agent:</strong> ResumeBuilder-AutoGPT • <strong>Status:</strong> <span id="systemStatus">Hazırdır</span></p>
+            </div>
+            <button id="resetDbBtn" type="button" class="btn-secondary">
+                <i class="fa-solid fa-rotate-left"></i> İlkin Bazaya Qayıt
+            </button>
+        </section>
+
+        <section class="search-section">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Ad, bacarıq (məs: 1C, Canva), dil, universitet və ya təcrübə üzrə axtar...">
+            </div>
+            <div class="filter-box">
+                <select id="languageFilter">
+                    <option value="">Bütün Dillər</option>
+                    <option value="Azərbaycan">Azərbaycan dili</option>
+                    <option value="İngilis">İngilis dili</option>
+                    <option value="Türk">Türk dili</option>
+                    <option value="Koreya">Koreya dili</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="cvContainer" class="cv-grid"></section>
+    </main>
+
+    <div id="cvModal" class="modal">
+        <div class="modal-content">
+            <button id="closeModalBtn" type="button" class="close-btn" aria-label="Bağla">&times;</button>
+            <h2 style="margin-bottom: 18px;"><i class="fa-solid fa-file-circle-plus"></i> Bazaya Yeni CV Əlavə Et</h2>
+            <form id="addCvForm">
+                <div class="form-group">
+                    <label>Ad və Soyad *</label>
+                    <input type="text" id="fullName" required placeholder="Məs: Əli Məmmədov">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Telefon *</label>
+                        <input type="text" id="phone" required placeholder="+994(50) 000 00 00">
+                    </div>
+                    <div class="form-group">
+                        <label>E-poçt *</label>
+                        <input type="email" id="email" required placeholder="numune@gmail.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Ünvan</label>
+                    <input type="text" id="address" placeholder="Bakı şəhəri...">
+                </div>
+                <div class="form-group">
+                    <label>Haqqımda *</label>
+                    <textarea id="about" rows="3" required placeholder="Qısa məlumat..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Bacarıqlar (vergüllə ayırın) *</label>
+                    <input type="text" id="skills" required placeholder="Word, Excel, Canva, 1C, Komandada iş">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Dillər (vergüllə ayırın) *</label>
+                        <input type="text" id="languages" required placeholder="Azərbaycan (Ana dili), İngilis (C1)">
+                    </div>
+                    <div class="form-group">
+                        <label>Təhsil *</label>
+                        <input type="text" id="education" required placeholder="ADNSU — İnformasiya Texnologiyaları">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Təcrübə və Uğurlar</label>
+                    <input type="text" id="experience" placeholder="Şirkət adı, vəzifə və ya uğurlar">
+                </div>
+                <button type="submit" class="btn-primary w-100">Bazaya Yadda Saxla</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = "resumebuilder_autogpt_cv_db_v1";
+
+        const defaultCVs = [
+            {
+                id: 1,
+                fullName: "GÜLAFƏT QƏHRƏMANOVA",
+                phone: "+994(99) 896 08 06",
+                email: "qehremanovagulafet06@gmail.com",
+                address: "Bakı şəh, Nizami r., Neftçilər m/s, Əzim Əzimzadə 34/60",
+                about: "08.06.2006-cı il tarixində dünyaya gəlmişəm. 11-ci sinif təhsilimi Gəncədə başa vurmuşam. Hal-hazırda Azərbaycan Dövlət Neft və Sənaye Universitetində İnformasiya Texnologiyaları ixtisası üzrə 3-cü kursda təhsil alıram. Öyrənməyə meyilli, tez öyrənən və çalışqan biriyəm.",
+                skills: [
+                    "Word", "PowerPoint", "Access", "Outlook", "Teams", "OneNote",
+                    "Zoom", "Canva", "1C", "Sənədləşmə",
+                    "Zamanı idarə etmə", "Liderlik", "Kommunikasiya", "Kreativlik",
+                    "Komandada iş", "Empatiya", "Səbr", "Problem həll etmə", "Çeviklik"
+                ],
+                languages: [
+                    "Azərbaycan — Ana dili",
+                    "İngilis — C1 səviyyə",
+                    "Türk dili — C2 səviyyə",
+                    "Koreya dili — B1 səviyyə"
+                ],
+                education: "Azərbaycan Dövlət Neft və Sənaye Universiteti — İnformasiya Texnologiyaları (İTİF, 2024–2028) | Gəncə Şəhər Fizika, Riyaziyyat və İnformatika Təmayüllü Liseyi (2019–2024)",
+                experience: "KOLLEKTA MMC — Problemli Kreditlər və Məhkəmə İşləri üzrə təcrübə proqramı (11.07.2025 / 11.09.2025) | Uğur: 2024-cü il DİM qəbul imtahanı — 540/700 bal"
+            }
+        ];
+
+        function escapeHtml(text) {
+            return String(text || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function loadDatabase() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return [...defaultCVs];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [...defaultCVs];
+            } catch {
+                return [...defaultCVs];
+            }
+        }
+
+        function saveDatabase(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        let cvDatabase = loadDatabase();
+
+        const cvContainer = document.getElementById("cvContainer");
+        const searchInput = document.getElementById("searchInput");
+        const languageFilter = document.getElementById("languageFilter");
+        const systemStatus = document.getElementById("systemStatus");
+        const modal = document.getElementById("cvModal");
+        const openModalBtn = document.getElementById("openModalBtn");
+        const closeModalBtn = document.getElementById("closeModalBtn");
+        const addCvForm = document.getElementById("addCvForm");
+        const resetDbBtn = document.getElementById("resetDbBtn");
+
+        function renderCVs(list) {
+            cvContainer.innerHTML = "";
+
+            if (list.length === 0) {
+                cvContainer.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #64748b; padding: 40px;">Axtarışa uyğun CV tapılmadı.</p>`;
+                systemStatus.textContent = "0 nəticə tapıldı.";
+                return;
+            }
+
+            systemStatus.textContent = `${list.length} CV göstərilir.`;
+
+            list.forEach((cv) => {
+                const skills = Array.isArray(cv.skills) ? cv.skills.filter(Boolean) : [];
+                const languages = Array.isArray(cv.languages) ? cv.languages.filter(Boolean) : [];
+
+                const skillsHtml = skills
+                    .map((s) => `<span class="tag">${escapeHtml(s.trim())}</span>`)
+                    .join("");
+                const langsHtml = languages
+                    .map((l) => `<span class="tag lang">${escapeHtml(l.trim())}</span>`)
+                    .join("");
+
+                const card = document.createElement("article");
+                card.className = "cv-card";
+                card.innerHTML = `
+                    <div class="cv-header">
+                        <div>
+                            <h2>${escapeHtml(cv.fullName)}</h2>
+                            <div class="contact-info">
+                                <span><i class="fa-solid fa-phone"></i> ${escapeHtml(cv.phone)}</span>
+                                <span><i class="fa-solid fa-envelope"></i> ${escapeHtml(cv.email)}</span>
+                                ${cv.address ? `<span><i class="fa-solid fa-location-dot"></i> ${escapeHtml(cv.address)}</span>` : ""}
+                            </div>
+                        </div>
+                        <button type="button" class="delete-btn" data-id="${cv.id}" title="Bazadan sil">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+
+                    <div class="cv-section">
+                        <h4><i class="fa-solid fa-user"></i> Haqqımda</h4>
+                        <p>${escapeHtml(cv.about)}</p>
+                    </div>
+
+                    <div class="cv-section">
+                        <h4><i class="fa-solid fa-graduation-cap"></i> Təhsil</h4>
+                        <p>${escapeHtml(cv.education)}</p>
+                    </div>
+
+                    ${cv.experience ? `
+                    <div class="cv-section">
+                        <h4><i class="fa-solid fa-briefcase"></i> Təcrübə və Uğurlar</h4>
+                        <p>${escapeHtml(cv.experience)}</p>
+                    </div>` : ""}
+
+                    <div class="cv-section">
+                        <h4><i class="fa-solid fa-laptop-code"></i> Bacarıqlar</h4>
+                        <div class="tags">${skillsHtml}</div>
+                    </div>
+
+                    <div class="cv-section">
+                        <h4><i class="fa-solid fa-language"></i> Dillər</h4>
+                        <div class="tags">${langsHtml}</div>
+                    </div>
+                `;
+
+                card.querySelector(".delete-btn").addEventListener("click", () => {
+                    if (confirm("Bu CV-ni bazadan silmək istəyirsiniz?")) {
+                        cvDatabase = cvDatabase.filter((item) => item.id !== cv.id);
+                        saveDatabase(cvDatabase);
+                        applyFilters();
+                    }
+                });
+
+                cvContainer.appendChild(card);
+            });
+        }
+
+        function applyFilters() {
+            const q = searchInput.value.toLowerCase().trim();
+            const lang = languageFilter.value.toLowerCase().trim();
+
+            const filtered = cvDatabase.filter((cv) => {
+                const skills = Array.isArray(cv.skills) ? cv.skills : [];
+                const languages = Array.isArray(cv.languages) ? cv.languages : [];
+
+                const matchesText =
+                    !q ||
+                    String(cv.fullName || "").toLowerCase().includes(q) ||
+                    String(cv.about || "").toLowerCase().includes(q) ||
+                    String(cv.education || "").toLowerCase().includes(q) ||
+                    String(cv.experience || "").toLowerCase().includes(q) ||
+                    String(cv.address || "").toLowerCase().includes(q) ||
+                    skills.some((s) => String(s).toLowerCase().includes(q)) ||
+                    languages.some((l) => String(l).toLowerCase().includes(q));
+
+                const matchesLang =
+                    !lang ||
+                    languages.some((l) => String(l).toLowerCase().includes(lang));
+
+                return matchesText && matchesLang;
+            });
+
+            renderCVs(filtered);
+        }
+
+        openModalBtn.addEventListener("click", () => {
+            modal.style.display = "block";
+        });
+
+        closeModalBtn.addEventListener("click", () => {
+            modal.style.display = "none";
+        });
+
+        window.addEventListener("click", (e) => {
+            if (e.target === modal) {
+                modal.style.display = "none";
+            }
+        });
+
+        addCvForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const newCV = {
+                id: Date.now(),
+                fullName: document.getElementById("fullName").value.trim().toUpperCase(),
+                phone: document.getElementById("phone").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                address: document.getElementById("address").value.trim(),
+                about: document.getElementById("about").value.trim(),
+                skills: document.getElementById("skills").value.split(",").map((s) => s.trim()).filter(Boolean),
+                languages: document.getElementById("languages").value.split(",").map((l) => l.trim()).filter(Boolean),
+                education: document.getElementById("education").value.trim(),
+                experience: document.getElementById("experience").value.trim()
+            };
+
+            cvDatabase.unshift(newCV);
+            saveDatabase(cvDatabase);
+            addCvForm.reset();
+            modal.style.display = "none";
+            applyFilters();
+        });
+
+        resetDbBtn.addEventListener("click", () => {
+            if (confirm("Baza ilkin Gülafət Qəhrəmanova CV-sinə qaytarılsın?")) {
+                cvDatabase = [...defaultCVs];
+                saveDatabase(cvDatabase);
+                searchInput.value = "";
+                languageFilter.value = "";
+                applyFilters();
+            }
+        });
+
+        searchInput.addEventListener("input", applyFilters);
+        languageFilter.addEventListener("change", applyFilters);
+
+        applyFilters();
+    </script>
+</body>
+</html>
